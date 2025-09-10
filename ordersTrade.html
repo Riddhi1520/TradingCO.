@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History - Trading Platform</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color-main: #0b1120;
+            --bg-color-card: #141c2d;
+            --card-border: #2c3349;
+            --text-color: #e2e8f0;
+            --heading-color: #f8fafc;
+            --accent-green: #34d399;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --gray-text: #94a3b8;
+            --subtle-shadow: rgba(0, 0, 0, 0.4);
+            --hover-bg: #1f2a40;
+        }
+
+        /* --- Global Styles & Layout --- */
+        body {
+            background-color: var(--bg-color-main);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            background-color: var(--bg-color-card);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px var(--subtle-shadow);
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--heading-color);
+        }
+
+        /* --- Tabbed Navigation --- */
+        .order-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-text);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: var(--heading-color);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-blue);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        /* --- Orders Table --- */
+        .orders-table-container {
+            background-color: var(--bg-color-main);
+            border-radius: 12px;
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        .orders-table-container h2 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+            text-transform: uppercase;
+            padding: 15px;
+            border-bottom: 1px solid var(--card-border);
+            text-align: left;
+            letter-spacing: 0.5px;
+        }
+        
+        tbody td {
+            padding: 15px;
+            border-bottom: 1px solid var(--card-border);
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #111827;
+        }
+
+        tbody tr:hover {
+            background-color: var(--hover-bg);
+            cursor: pointer;
+        }
+
+        /* Status colors */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-badge.executed {
+            background-color: rgba(52, 211, 153, 0.2);
+            color: var(--accent-green);
+        }
+
+        .status-badge.canceled {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: var(--accent-red);
+        }
+
+        .status-badge.active {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: #b91c1c;
+        }
+        
+        .action-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .action-link:hover {
+            color: #2563eb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .order-tabs {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo">TRADING</div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link">Markets</a>
+            <a href="#" class="nav-link">Trade</a>
+            <a href="#" class="nav-link active">Orders</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="order-tabs">
+            <button class="tab-btn active" data-target="activeOrders">Active Orders</button>
+            <button class="tab-btn" data-target="executedOrders">Executed Orders</button>
+            <button class="tab-btn" data-target="canceledOrders">Canceled Orders</button>
+        </div>
+
+        <section class="orders-table-container">
+            <table id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Symbol</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+</div>
+
+<script>
+    // --- Sample Data ---
+    let activeOrders = [
+        { id: 'ORD001', date: '2025-09-08', symbol: 'MSFT', type: 'Buy', quantity: 10, price: 310.50, status: 'Active' },
+        { id: 'ORD002', date: '2025-09-07', symbol: 'GOOGL', type: 'Sell', quantity: 2, price: 2750.00, status: 'Active' },
+    ];
+
+    let executedOrders = [
+        { id: 'ORD003', date: '2025-09-06', symbol: 'AAPL', type: 'Buy', quantity: 5, price: 180.25, status: 'Executed' },
+        { id: 'ORD004', date: '2025-09-05', symbol: 'TSLA', type: 'Buy', quantity: 1, price: 850.00, status: 'Executed' },
+        { id: 'ORD005', date: '2025-09-04', symbol: 'AMZN', type: 'Sell', quantity: 3, price: 3200.00, status: 'Executed' },
+    ];
+
+    let canceledOrders = [
+        { id: 'ORD006', date: '2025-09-03', symbol: 'NFLX', type: 'Buy', quantity: 5, price: 455.00, status: 'Canceled' },
+    ];
+
+    // --- DOM Elements ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const ordersTableBody = document.querySelector('#ordersTable tbody');
+    let currentTab = 'activeOrders'; // Track the currently active tab
+
+    // --- Function to Render Table ---
+    function renderTable(data, tabName) {
+        ordersTableBody.innerHTML = '';
+        if (data.length === 0) {
+            ordersTableBody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--gray-text);">No orders found for this category.</td></tr>`;
+            return;
+        }
+
+        data.forEach(order => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${order.id}</td>
+                <td>${order.date}</td>
+                <td>${order.symbol}</td>
+                <td style="color: ${order.type === 'Buy' ? 'var(--accent-green)' : 'var(--accent-red)'}; font-weight: bold;">${order.type}</td>
+                <td>${order.quantity}</td>
+                <td>$${order.price.toFixed(2)}</td>
+                <td>
+                    <span class="status-badge ${order.status.toLowerCase()}">${order.status}</span>
+                </td>
+                <td>
+                    ${order.status === 'Active' 
+                        ? `<button class="action-btn" onclick="cancelOrder('${order.id}')">Cancel</button>`
+                        : order.status === 'Executed'
+                        ? `<a href="#" class="action-link" onclick="downloadConfirmation('${order.id}')">Download</a>`
+                        : '-'
+                    }
+                </td>
+            `;
+            ordersTableBody.appendChild(row);
+        });
+    }
+
+    // --- Tab Button Event Listeners ---
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const targetData = button.dataset.target;
+            currentTab = targetData;
+
+            if (targetData === 'activeOrders') {
+                renderTable(activeOrders, targetData);
+            } else if (targetData === 'executedOrders') {
+                renderTable(executedOrders, targetData);
+            } else if (targetData === 'canceledOrders') {
+                renderTable(canceledOrders, targetData);
+            }
+        });
+    });
+
+    // --- Simulated Download Function ---
+    window.downloadConfirmation = function(orderId) {
+        alert(`Simulating download for trade confirmation for Order ID: ${orderId}.`);
+    };
+
+    // --- Order Cancellation Logic ---
+    window.cancelOrder = function(orderId) {
+        const orderIndex = activeOrders.findIndex(order => order.id === orderId);
+        
+        if (orderIndex !== -1) {
+            const canceledOrder = activeOrders[orderIndex];
+            canceledOrder.status = 'Canceled';
+            
+            // Remove from active orders and add to canceled orders
+            activeOrders.splice(orderIndex, 1);
+            canceledOrders.push(canceledOrder);
+
+            // Re-render the active orders table to reflect the change
+            renderTable(activeOrders, 'activeOrders');
+
+            alert(`Order ID: ${orderId} has been successfully canceled.`);
+        }
+    };
+
+    // --- Initial Render on Page Load ---
+    renderTable(activeOrders, currentTab);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Explorer - Trading Platform</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color-main: #0b1120;
+            --bg-color-card: #141c2d;
+            --card-border: #2c3349;
+            --text-color: #e2e8f0;
+            --heading-color: #f8fafc;
+            --accent-green: #34d399;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --gray-text: #94a3b8;
+            --subtle-shadow: rgba(0, 0, 0, 0.4);
+            --buy-btn-color: #2ecc71;
+            --sell-btn-color: #e74c3c;
+            --hover-bg: #1f2a40;
+            --input-bg: #1f2a40;
+        }
+
+        /* Light Theme overrides */
+        body.light-mode {
+            --bg-color-main: #f0f4f8;
+            --bg-color-card: #ffffff;
+            --card-border: #e2e8f0;
+            --text-color: #1f2a40;
+            --heading-color: #0b1120;
+            --gray-text: #64748b;
+            --subtle-shadow: rgba(0, 0, 0, 0.1);
+            --hover-bg: #f8fafc;
+            --input-bg: #f8fafc;
+        }
+
+        /* --- Global Styles & Layout --- */
+        body {
+            background-color: var(--bg-color-main);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            background-color: var(--bg-color-card);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px var(--subtle-shadow);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            letter-spacing: 1px;
+        }
+
+        /* --- Dropdown Navigation --- */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link, .nav-dropdown-btn {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav-link.active, .nav-link:hover, .nav-dropdown-btn:hover {
+            color: var(--heading-color);
+        }
+
+        .nav-dropdown-btn::after {
+            content: '▼';
+            font-size: 0.7em;
+            transition: transform 0.3s;
+        }
+        
+        .nav-item.open .nav-dropdown-btn::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--bg-color-card);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            min-width: 150px;
+            padding: 5px 0;
+            margin-top: 10px;
+        }
+        
+        .nav-item.open .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .user-profile {
+            font-size: 1rem;
+            color: var(--gray-text);
+        }
+
+        /* --- Market Search & Data --- */
+        .search-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .search-section h2 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+        }
+
+        .search-bar {
+            width: 300px;
+            padding: 12px 15px;
+            background-color: var(--bg-color-main);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .market-table, .watchlist-table {
+            background-color: var(--bg-color-main);
+            border-radius: 12px;
+            padding: 25px;
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        .market-table h2, .watchlist-table h2 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+            text-transform: uppercase;
+            padding: 15px;
+            border-bottom: 1px solid var(--card-border);
+            letter-spacing: 0.5px;
+            text-align: left;
+        }
+        
+        tbody td {
+            padding: 15px;
+            border-bottom: 1px solid var(--card-border);
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #111827;
+        }
+        
+        tbody tr:hover {
+            background-color: #1f2a40;
+            cursor: pointer;
+        }
+
+        .price.positive { color: var(--accent-green); font-weight: 600; }
+        .price.negative { color: var(--accent-red); font-weight: 600; }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--gray-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: var(--accent-green);
+        }
+
+        .watchlist-table .action-btn:hover {
+            color: var(--accent-red);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+        }
+        @media (max-width: 768px) {
+            .search-section { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .search-bar { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo">TRADING</div>
+        <nav class="nav-links">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="markets.html" class="nav-link active">Markets</a>
+            
+            <div class="nav-item">
+                <a href="#" class="nav-dropdown-btn">Trading</a>
+                <div class="dropdown-menu">
+                    <a href="trade.html">Trade</a>
+                    <a href="orders.html">Orders</a>
+                    <a href="holdings.html">Holdings</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="#" class="nav-dropdown-btn">Account</a>
+                <div class="dropdown-menu">
+                    <a href="funds.html">Funds</a>
+                    <a href="settings.html">Settings</a>
+                </div>
+            </div>
+            
+            <div class="nav-item">
+                <a href="#" class="nav-dropdown-btn">Info</a>
+                <div class="dropdown-menu">
+                    <a href="education.html">Education</a>
+                    <a href="community.html">Community</a>
+                    <a href="support.html">Support</a>
+                </div>
+            </div>
+        </nav>
+        <div class="user-profile">
+            Hello, User!
+        </div>
+    </header>
+
+    <main>
+        <section class="market-table">
+            <div class="search-section">
+                <h2>Market Overview</h2>
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search by symbol or name...">
+            </div>
+            <table id="marketTable">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Company Name</th>
+                        <th>Price</th>
+                        <th>Change %</th>
+                        <th>Volume</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+
+        <section class="watchlist-table">
+            <h2>My Watchlist</h2>
+            <table id="watchlistTable">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Company Name</th>
+                        <th>Price</th>
+                        <th>Change %</th>
+                        <th>Volume</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+    </main>
+
+</div>
+
+<script>
+    // --- Sample Data ---
+    const allMarketData = [
+        { symbol: 'AAPL', name: 'Apple Inc.', price: 180.20, change: 1.5, volume: '85.2M' },
+        { symbol: 'GOOGL', name: 'Alphabet Inc.', price: 2750.00, change: -0.5, volume: '1.4M' },
+        { symbol: 'TSLA', name: 'Tesla Inc.', price: 910.00, change: 3.2, volume: '25.6M' },
+        { symbol: 'AMZN', name: 'Amazon.com Inc.', price: 3250.00, change: 0.8, volume: '2.1M' },
+        { symbol: 'MSFT', name: 'Microsoft Corp.', price: 305.50, change: 1.1, volume: '45.8M' },
+        { symbol: 'NFLX', name: 'Netflix Inc.', price: 450.70, change: -2.3, volume: '5.9M' },
+        { symbol: 'NVDA', name: 'NVIDIA Corp.', price: 285.90, change: 2.5, volume: '30.1M' },
+        { symbol: 'FB', name: 'Meta Platforms Inc.', price: 320.10, change: 0.2, volume: '15.7M' },
+    ];
+
+    let userWatchlist = []; // Initial empty watchlist
+
+    // --- DOM Elements ---
+    const searchInput = document.getElementById('searchInput');
+    const marketTableBody = document.querySelector('#marketTable tbody');
+    const watchlistTableBody = document.querySelector('#watchlistTable tbody');
+
+    // --- Functions to Render Tables ---
+    function renderMarketTable(data) {
+        marketTableBody.innerHTML = '';
+        data.forEach(stock => {
+            const isWatchlisted = userWatchlist.some(item => item.symbol === stock.symbol);
+            const changeClass = stock.change >= 0 ? 'positive' : 'negative';
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${stock.symbol}</td>
+                <td>${stock.name}</td>
+                <td>$${stock.price.toFixed(2)}</td>
+                <td class="price ${changeClass}">${stock.change.toFixed(2)}%</td>
+                <td>${stock.volume}</td>
+                <td>
+                    <button class="action-btn" onclick="toggleWatchlist('${stock.symbol}')">
+                        ${isWatchlisted ? '⭐' : '➕'}
+                    </button>
+                </td>
+            `;
+            marketTableBody.appendChild(row);
+        });
+    }
+
+    function renderWatchlistTable() {
+        watchlistTableBody.innerHTML = '';
+        if (userWatchlist.length === 0) {
+            watchlistTableBody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--gray-text);">Your watchlist is empty. Add some stocks!</td></tr>';
+            return;
+        }
+
+        userWatchlist.forEach(stock => {
+            const changeClass = stock.change >= 0 ? 'positive' : 'negative';
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${stock.symbol}</td>
+                <td>${stock.name}</td>
+                <td>$${stock.price.toFixed(2)}</td>
+                <td class="price ${changeClass}">${stock.change.toFixed(2)}%</td>
+                <td>${stock.volume}</td>
+                <td>
+                    <button class="action-btn" onclick="toggleWatchlist('${stock.symbol}')">
+                        ❌
+                    </button>
+                </td>
+            `;
+            watchlistTableBody.appendChild(row);
+        });
+    }
+
+    // --- Watchlist Management Logic ---
+    window.toggleWatchlist = function(symbol) {
+        const stockToAdd = allMarketData.find(s => s.symbol === symbol);
+        const isWatchlisted = userWatchlist.some(item => item.symbol === symbol);
+
+        if (isWatchlisted) {
+            userWatchlist = userWatchlist.filter(item => item.symbol !== symbol);
+        } else {
+            userWatchlist.push(stockToAdd);
+        }
+        
+        renderMarketTable(allMarketData);
+        renderWatchlistTable();
+    };
+
+    // --- Search Functionality ---
+    searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase();
+        const filteredData = allMarketData.filter(stock => 
+            stock.symbol.toLowerCase().includes(query) || 
+            stock.name.toLowerCase().includes(query)
+        );
+        renderMarketTable(filteredData);
+    });
+
+    // --- Initial Render on Page Load ---
+    renderMarketTable(allMarketData);
+    renderWatchlistTable();
+    
+    // --- Dropdown Menu Functionality ---
+    const dropdownBtns = document.querySelectorAll('.nav-dropdown-btn');
+
+    dropdownBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const parentItem = btn.parentElement;
+            
+            // Close all other open dropdowns
+            document.querySelectorAll('.nav-item.open').forEach(item => {
+                if (item !== parentItem) {
+                    item.classList.remove('open');
+                }
+            });
+
+            // Toggle the clicked dropdown
+            parentItem.classList.toggle('open');
+        });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-item')) {
+            document.querySelectorAll('.nav-item.open').forEach(item => {
+                item.classList.remove('open');
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

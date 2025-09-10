@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Trading Platform</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color-main: #0b1120;
+            --bg-color-card: #141c2d;
+            --card-border: #2c3349;
+            --text-color: #e2e8f0;
+            --heading-color: #f8fafc;
+            --accent-green: #34d399;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --gray-text: #94a3b8;
+            --subtle-shadow: rgba(0, 0, 0, 0.4);
+            --hover-bg: #1f2a40;
+            --input-bg: #1f2a40;
+        }
+
+        /* --- Global Styles & Layout --- */
+        body {
+            background-color: var(--bg-color-main);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+            background-color: var(--bg-color-card);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px var(--subtle-shadow);
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--heading-color);
+        }
+
+        /* --- Main Content Sections --- */
+        .section-card {
+            background-color: var(--bg-color-main);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .section-card h2 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+        }
+        
+        /* --- FAQ Accordion --- */
+        .accordion-item {
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+
+        .accordion-header:hover {
+            color: var(--accent-blue);
+        }
+
+        .accordion-header .icon {
+            transition: transform 0.3s;
+        }
+        
+        .accordion-header.active .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0 0 15px 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+        
+        .accordion-content.open {
+            max-height: 500px; /* Adjust for content size */
+        }
+
+        /* --- Contact Form --- */
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--gray-text);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+        
+        .submit-btn {
+            background-color: var(--accent-blue);
+            color: var(--heading-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* --- Live Chat Button --- */
+        .live-chat-btn {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: var(--heading-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .live-chat-btn:hover {
+            background-color: #27a678;
+        }
+
+        /* --- Legal Notices --- */
+        .legal-notices p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--gray-text);
+            margin-bottom: 15px;
+        }
+        
+        .legal-notices h3 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo">TRADING</div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link">Markets</a>
+            <a href="#" class="nav-link">Trade</a>
+            <a href="#" class="nav-link active">Support</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section-card">
+            <h2>Frequently Asked Questions</h2>
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>How do I open an account?</span>
+                    <span class="icon">&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>To open an account, navigate to the Sign Up page and follow the on-screen instructions. You will need to provide some personal information for identity verification purposes.</p>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>What is the minimum deposit?</span>
+                    <span class="icon">&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>There is no minimum deposit required to open a trading account. However, you will need sufficient funds to place a trade, depending on the price of the instrument you wish to purchase.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <span>Is my personal information secure?</span>
+                    <span class="icon">&#9660;</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Yes, we use industry-standard encryption and security protocols to protect your personal data and funds. We also recommend enabling Multi-Factor Authentication (MFA) for an extra layer of security.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2>Contact Support</h2>
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+        
+        <section class="section-card">
+            <h2>Need Immediate Assistance?</h2>
+            <p style="color: var(--gray-text);">Connect with a support agent in real-time. Our team is available 24/7 to help you with any urgent issues or questions.</p>
+            <button id="liveChatBtn" class="live-chat-btn" style="margin-top: 15px;">Start Live Chat</button>
+        </section>
+
+        <section class="section-card legal-notices">
+            <h2>Legal Disclosures</h2>
+            <h3>Risk Disclosure</h3>
+            <p>
+                Trading in financial instruments carries a high level of risk, and may not be suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite. The possibility exists that you could sustain a loss of some or all of your initial investment and therefore you should not invest money that you cannot afford to lose. You should be aware of all the risks associated with trading, and seek advice from an independent financial advisor if you have any doubts.
+            </p>
+            <h3>Legal Notice</h3>
+            <p>
+                This platform is provided for informational and educational purposes only. All content is subject to change without notice. We do not provide financial advice. All users are responsible for their own investment decisions. The information provided is not a recommendation to buy or sell any security.
+            </p>
+        </section>
+    </main>
+</div>
+
+<script>
+    // --- DOM Elements ---
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    const contactForm = document.getElementById('contactForm');
+    const liveChatBtn = document.getElementById('liveChatBtn');
+
+    // --- FAQ Accordion Functionality ---
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const content = header.nextElementSibling;
+            const isActive = header.classList.toggle('active');
+
+            if (isActive) {
+                content.classList.add('open');
+            } else {
+                content.classList.remove('open');
+            }
+        });
+    });
+
+    // --- Contact Form Submission ---
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Your message has been sent successfully. We will respond to you as soon as possible.');
+        contactForm.reset();
+    });
+
+    // --- Live Chat Functionality (Simulated) ---
+    liveChatBtn.addEventListener('click', () => {
+        alert('Starting a live chat session... A new chat window will open.');
+        // In a real application, this would trigger a live chat widget
+    });
+</script>
+
+</body>
+</html>

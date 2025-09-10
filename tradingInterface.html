@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade - Apple Inc. (AAPL)</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color-main: #0b1120;
+            --bg-color-card: #141c2d;
+            --card-border: #2c3349;
+            --text-color: #e2e8f0;
+            --heading-color: #f8fafc;
+            --gray-text: #94a3b8;
+            --subtle-shadow: rgba(0, 0, 0, 0.4);
+            --buy-color: #34d399;
+            --sell-color: #ef4444;
+            --input-bg: #1f2a40;
+        }
+
+        /* --- Global Styles & Layout --- */
+        body {
+            background-color: var(--bg-color-main);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--bg-color-card);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 40px var(--subtle-shadow);
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--heading-color);
+        }
+
+        /* --- Portfolio Balance --- */
+        .portfolio-balance {
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .portfolio-balance span {
+            font-size: 1rem;
+            color: var(--gray-text);
+        }
+
+        .portfolio-balance .balance-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--heading-color);
+        }
+
+        /* --- Trading Form --- */
+        .trading-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .instrument-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+        
+        .instrument-info h2 {
+            font-size: 1.8rem;
+            color: var(--heading-color);
+        }
+
+        .instrument-info .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--buy-color); /* Defaults to buy color */
+        }
+
+        /* --- Order Type Toggle --- */
+        .order-action-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .action-btn {
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 1px solid var(--card-border);
+            background-color: var(--input-bg);
+            color: var(--gray-text);
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        }
+        
+        .action-btn.active.buy {
+            background-color: var(--buy-color);
+            border-color: var(--buy-color);
+            color: var(--bg-color-main);
+        }
+        
+        .action-btn.active.sell {
+            background-color: var(--sell-color);
+            border-color: var(--sell-color);
+            color: var(--heading-color);
+        }
+
+        /* --- Form Fields --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: var(--gray-text);
+        }
+        
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--buy-color);
+        }
+
+        /* --- Order Summary --- */
+        .order-summary {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .order-summary p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-summary span {
+            font-weight: bold;
+            color: var(--buy-color); /* Default to buy color */
+        }
+        
+        .order-summary .remaining-balance {
+            color: var(--text-color);
+        }
+        
+        .order-summary .remaining-balance.insufficient {
+            color: var(--sell-color);
+        }
+        
+        /* --- Place Order Button --- */
+        #placeOrderBtn {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            background-color: var(--buy-color); /* Default */
+            color: var(--heading-color);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        #placeOrderBtn:hover {
+            transform: translateY(-2px);
+        }
+        
+        #placeOrderBtn.sell-mode {
+            background-color: var(--sell-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo">TRADING</div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link">Markets</a>
+            <a href="#" class="nav-link active">Trade</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="portfolio-balance">
+            <span>Portfolio Balance</span>
+            <span id="portfolioBalance" class="balance-amount">$1,500.00</span>
+        </div>
+        <form class="trading-form">
+            <div class="instrument-info">
+                <div class="info-left">
+                    <h2 id="instrumentSymbol">AAPL</h2>
+                    <span style="color: var(--gray-text);">Apple Inc.</span>
+                </div>
+                <div class="info-right">
+                    <span id="currentPrice" class="price"></span>
+                </div>
+            </div>
+
+            <div class="order-action-toggle">
+                <button type="button" class="action-btn active buy" data-action="buy">Buy</button>
+                <button type="button" class="action-btn sell" data-action="sell">Sell</button>
+            </div>
+
+            <div class="form-group">
+                <label for="orderType">Order Type</label>
+                <select id="orderType">
+                    <option value="market">Market Order</option>
+                    <option value="limit">Limit Order</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="limitPriceGroup" style="display: none;">
+                <label for="limitPrice">Price ($)</label>
+                <input type="number" id="limitPrice" placeholder="Enter limit price...">
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" min="1" placeholder="Enter quantity..." required>
+            </div>
+
+            <div class="order-summary">
+                <p>Estimated Cost: <span id="estimatedCost"></span></p>
+                <p>Remaining Balance: <span id="remainingBalance" class="remaining-balance"></span></p>
+            </div>
+
+            <button type="button" id="placeOrderBtn">Place Buy Order</button>
+        </form>
+    </main>
+</div>
+
+<script>
+    // --- Sample Data ---
+    const instrument = {
+        symbol: 'AAPL',
+        price: 180.25
+    };
+
+    const initialBalance = 1500.00;
+
+    // --- DOM Elements ---
+    const currentPriceEl = document.getElementById('currentPrice');
+    const actionButtons = document.querySelectorAll('.action-btn');
+    const orderTypeSelect = document.getElementById('orderType');
+    const limitPriceGroup = document.getElementById('limitPriceGroup');
+    const quantityInput = document.getElementById('quantity');
+    const estimatedCostEl = document.getElementById('estimatedCost');
+    const remainingBalanceEl = document.getElementById('remainingBalance');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+    
+    // --- State Variables ---
+    let currentAction = 'buy';
+    let currentBalance = initialBalance;
+
+    // --- Functions ---
+    function updateOrderSummary() {
+        const quantity = parseFloat(quantityInput.value);
+        const price = orderTypeSelect.value === 'limit' && limitPriceGroup.style.display !== 'none'
+            ? parseFloat(document.getElementById('limitPrice').value)
+            : instrument.price;
+
+        if (isNaN(quantity) || isNaN(price) || quantity <= 0) {
+            estimatedCostEl.textContent = '-';
+            remainingBalanceEl.textContent = `$${currentBalance.toFixed(2)}`;
+            remainingBalanceEl.classList.remove('insufficient');
+            return;
+        }
+
+        const cost = quantity * price;
+        estimatedCostEl.textContent = `$${cost.toFixed(2)}`;
+
+        // Update remaining balance based on action
+        const newBalance = currentAction === 'buy' ? currentBalance - cost : currentBalance + cost;
+        remainingBalanceEl.textContent = `$${newBalance.toFixed(2)}`;
+        
+        if (currentAction === 'buy' && newBalance < 0) {
+            remainingBalanceEl.classList.add('insufficient');
+        } else {
+            remainingBalanceEl.classList.remove('insufficient');
+        }
+    }
+
+    // --- Event Listeners ---
+    // Action Toggle
+    actionButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            actionButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentAction = btn.dataset.action;
+
+            // Update UI based on action
+            placeOrderBtn.textContent = `Place ${currentAction === 'buy' ? 'Buy' : 'Sell'} Order`;
+            placeOrderBtn.classList.toggle('sell-mode', currentAction === 'sell');
+            currentPriceEl.style.color = currentAction === 'buy' ? 'var(--buy-color)' : 'var(--sell-color)';
+            
+            // Adjust order summary labels
+            const summaryP = document.querySelector('.order-summary p:first-child');
+            summaryP.textContent = `Estimated ${currentAction === 'buy' ? 'Cost' : 'Proceeds'}: `;
+            
+            // The color of the estimated cost/proceeds
+            estimatedCostEl.style.color = currentAction === 'buy' ? 'var(--buy-color)' : 'var(--sell-color)';
+
+            updateOrderSummary();
+        });
+    });
+
+    // Order Type Change
+    orderTypeSelect.addEventListener('change', () => {
+        if (orderTypeSelect.value === 'limit') {
+            limitPriceGroup.style.display = 'block';
+            document.getElementById('limitPrice').focus();
+        } else {
+            limitPriceGroup.style.display = 'none';
+        }
+        updateOrderSummary();
+    });
+
+    // Quantity and Price Input
+    quantityInput.addEventListener('input', updateOrderSummary);
+    document.getElementById('limitPrice').addEventListener('input', updateOrderSummary);
+
+    // Place Order Button Click
+    placeOrderBtn.addEventListener('click', () => {
+        const quantity = parseFloat(quantityInput.value);
+        const newBalance = currentAction === 'buy' ? currentBalance - (quantity * instrument.price) : currentBalance + (quantity * instrument.price);
+
+        if (isNaN(quantity) || quantity <= 0) {
+            alert('Please enter a valid quantity.');
+            return;
+        }
+
+        if (currentAction === 'buy' && newBalance < 0) {
+             alert('Insufficient funds to place this order.');
+             return;
+        }
+
+        const orderType = orderTypeSelect.value;
+        const price = orderType === 'limit' ? document.getElementById('limitPrice').value : 'market price';
+
+        const confirmation = `Confirm ${currentAction.toUpperCase()} order for ${quantity} shares of AAPL at ${price}?`;
+
+        if (confirm(confirmation)) {
+            alert(`Order placed successfully! (This is a simulation)`);
+            // In a real app, the balance would be updated on the server
+            // For this demo, we can update it locally
+            currentBalance = newBalance;
+            document.getElementById('portfolioBalance').textContent = `$${currentBalance.toFixed(2)}`;
+            quantityInput.value = ''; // Reset quantity input
+            updateOrderSummary();
+        }
+    });
+
+    // --- Initial Render ---
+    currentPriceEl.textContent = `$${instrument.price.toFixed(2)}`;
+    updateOrderSummary();
+</script>
+
+</body>
+</html>

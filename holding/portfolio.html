@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holdings - Trading Platform</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color-main: #0b1120;
+            --bg-color-card: #141c2d;
+            --card-border: #2c3349;
+            --text-color: #e2e8f0;
+            --heading-color: #f8fafc;
+            --accent-green: #34d399;
+            --accent-red: #ef4444;
+            --gray-text: #94a3b8;
+            --subtle-shadow: rgba(0, 0, 0, 0.4);
+            --hover-bg: #1f2a40;
+        }
+
+        /* --- Global Styles & Layout --- */
+        body {
+            background-color: var(--bg-color-main);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            background-color: var(--bg-color-card);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px var(--subtle-shadow);
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--heading-color);
+        }
+
+        /* --- Page Title and Actions --- */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem;
+            color: var(--heading-color);
+        }
+        
+        .export-btn {
+            background-color: var(--card-border);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .export-btn:hover {
+            background-color: #475569;
+        }
+
+        /* --- Holdings Table --- */
+        .holdings-table {
+            background-color: var(--bg-color-main);
+            border-radius: 12px;
+            padding: 25px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+            text-transform: uppercase;
+            padding: 15px;
+            border-bottom: 1px solid var(--card-border);
+            text-align: left;
+            letter-spacing: 0.5px;
+        }
+        
+        tbody td {
+            padding: 15px;
+            border-bottom: 1px solid var(--card-border);
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #111827;
+        }
+        
+        tbody tr:hover {
+            background-color: var(--hover-bg);
+            cursor: pointer;
+        }
+        
+        .price.positive { color: var(--accent-green); font-weight: 600; }
+        .price.negative { color: var(--accent-red); font-weight: 600; }
+
+        .action-btn {
+            background-color: var(--accent-red);
+            color: var(--heading-color);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: #c72929;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo">TRADING</div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link active">Dashboard</a>
+            <a href="#" class="nav-link">Markets</a>
+            <a href="#" class="nav-link">Trade</a>
+            <a href="#" class="nav-link">Orders</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>Your Holdings</h1>
+            <button class="export-btn" onclick="exportStatement()">Export Statement</button>
+        </div>
+        
+        <section class="holdings-table">
+            <table id="holdingsTable">
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Quantity</th>
+                        <th>Avg. Price</th>
+                        <th>Current Price</th>
+                        <th>Total Value</th>
+                        <th>Unrealized P/L</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<script>
+    // --- Sample Portfolio Data ---
+    const portfolioHoldings = [
+        { symbol: 'AAPL', quantity: 5, avgPrice: 175.50, currentPrice: 180.20 },
+        { symbol: 'GOOGL', quantity: 2, avgPrice: 2800.00, currentPrice: 2750.00 },
+        { symbol: 'TSLA', quantity: 1, avgPrice: 850.00, currentPrice: 910.00 },
+        { symbol: 'AMZN', quantity: 3, avgPrice: 3200.00, currentPrice: 3250.00 }
+    ];
+
+    // --- DOM Elements ---
+    const holdingsTableBody = document.querySelector('#holdingsTable tbody');
+
+    // --- Functions ---
+    function renderHoldingsTable() {
+        holdingsTableBody.innerHTML = ''; // Clear existing rows
+
+        portfolioHoldings.forEach(stock => {
+            const totalValue = stock.quantity * stock.currentPrice;
+            const unrealizedPL = (stock.currentPrice - stock.avgPrice) * stock.quantity;
+            const plClass = unrealizedPL >= 0 ? 'positive' : 'negative';
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${stock.symbol}</td>
+                <td>${stock.quantity}</td>
+                <td>$${stock.avgPrice.toFixed(2)}</td>
+                <td>$${stock.currentPrice.toFixed(2)}</td>
+                <td>$${totalValue.toFixed(2)}</td>
+                <td class="price ${plClass}">
+                    ${unrealizedPL >= 0 ? '+' : ''}$${unrealizedPL.toFixed(2)}
+                </td>
+                <td>
+                    <button class="action-btn" onclick="exitPosition('${stock.symbol}')">
+                        Exit
+                    </button>
+                </td>
+            `;
+            holdingsTableBody.appendChild(row);
+        });
+    }
+
+    // --- Action Functions ---
+    window.exitPosition = function(symbol) {
+        alert(`You are about to exit your position in ${symbol}. (This is a simulated action.)`);
+    };
+
+    window.exportStatement = function() {
+        alert("Simulating export of portfolio statement. A file would be downloaded here.");
+    };
+
+    // --- Initial Render on Page Load ---
+    renderHoldingsTable();
+</script>
+
+</body>
+</html>

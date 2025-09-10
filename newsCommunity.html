@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Community - Trading Platform</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-color-main: #0b1120;
+            --bg-color-card: #141c2d;
+            --card-border: #2c3349;
+            --text-color: #e2e8f0;
+            --heading-color: #f8fafc;
+            --accent-green: #34d399;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --gray-text: #94a3b8;
+            --subtle-shadow: rgba(0, 0, 0, 0.4);
+            --hover-bg: #1f2a40;
+            --input-bg: #111827;
+        }
+
+        /* --- Global Styles & Layout --- */
+        body {
+            background-color: var(--bg-color-main);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            background-color: var(--bg-color-card);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 40px var(--subtle-shadow);
+        }
+
+        /* --- Header --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--gray-text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--heading-color);
+        }
+
+        /* --- News Ticker --- */
+        .news-ticker {
+            background-color: var(--hover-bg);
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-ticker-content {
+            display: inline-block;
+            animation: ticker-scroll 20s linear infinite;
+        }
+        
+        .news-ticker-item {
+            margin-right: 50px;
+            color: var(--gray-text);
+            font-size: 0.95rem;
+        }
+
+        .news-ticker-item span {
+            font-weight: bold;
+            color: var(--heading-color);
+        }
+        
+        @keyframes ticker-scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- Main Content Grid --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .main-column, .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .section-card {
+            background-color: var(--bg-color-main);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-card h2 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+            margin-bottom: 20px;
+        }
+
+        /* --- News Feed --- */
+        .news-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .news-item h3 {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .news-item p {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+        }
+
+        .news-item span {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* --- Community Forum --- */
+        .forum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .forum-header h2 {
+            margin: 0;
+            padding: 0;
+            font-size: 1.5rem;
+        }
+        
+        .forum-search-bar {
+            width: 250px;
+            padding: 8px 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-color);
+            transition: border-color 0.3s;
+        }
+
+        .forum-search-bar:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .forum-post {
+            background-color: var(--hover-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .post-header h4 {
+            margin: 0;
+            color: var(--accent-blue);
+        }
+
+        .post-header .author {
+            color: var(--gray-text);
+            font-size: 0.9rem;
+        }
+
+        .post-content p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* --- Strategy Sharing Widget --- */
+        .strategy-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .strategy-item:last-child {
+            border-bottom: none;
+        }
+        
+        .strategy-item h4 {
+            font-size: 1rem;
+            color: var(--heading-color);
+            margin-bottom: 5px;
+        }
+
+        .strategy-item p {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .forum-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .forum-search-bar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo">TRADING</div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link active">Community</a>
+            <a href="#" class="nav-link">Trade</a>
+            <a href="#" class="nav-link">Orders</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="news-ticker">
+            <div class="news-ticker-content" id="newsTickerContent">
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <section class="main-column">
+                <div class="section-card">
+                    <h2>Financial News & Market Insights</h2>
+                    <div id="mainNewsFeed">
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="forum-header">
+                        <h2>Community Forum</h2>
+                        <input type="text" id="forumSearch" class="forum-search-bar" placeholder="Search forum posts...">
+                    </div>
+                    <div id="forumPosts">
+                    </div>
+                </div>
+            </section>
+
+            <aside class="side-column">
+                <div class="section-card">
+                    <h2>Trending Strategies</h2>
+                    <div id="trendingStrategies">
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2>Market Trends</h2>
+                    <div id="marketTrends">
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+</div>
+
+<script>
+    // --- Sample Data (Simulated API Responses) ---
+    const tickerData = [
+        { text: 'AAPL up 2.5% today', symbol: 'AAPL', change: 'positive' },
+        { text: 'Fed announces new policy', symbol: 'FED', change: 'neutral' },
+        { text: 'TSLA stock dips on production news', symbol: 'TSLA', change: 'negative' }
+    ];
+
+    const mainNewsData = [
+        { title: 'Oil prices surge as global demand outlook improves', summary: 'WTI crude futures rallied above $90 a barrel, driven by renewed optimism...', date: '2 hours ago' },
+        { title: 'Tech sector continues to lead market gains', summary: 'Leading technology stocks are outperforming the broader market index, fueling investor confidence.', date: '4 hours ago' },
+        { title: 'Analysts issue warning on potential housing market bubble', summary: 'A new report suggests that rising interest rates could put pressure on the real estate sector.', date: '1 day ago' }
+    ];
+
+    const forumPosts = [
+        { title: 'Thoughts on the latest Fed meeting?', author: 'TradingGuru', content: 'What are your predictions for how the market will react to the new interest rate decision?', replies: 5 },
+        { title: 'Is it time to buy into the EV market?', author: 'EV_Enthusiast', content: 'With recent dips in TSLA and RIVN, could this be a good entry point?', replies: 12 },
+        { title: 'Daily Trading Journal - Sept 9', author: 'MarketWatcher', content: 'Just logged my trades for the day. Anyone else tracking their performance?', replies: 3 },
+        { title: 'Beginner Question: What are options?', author: 'NewbieTrader', content: 'I keep hearing about options, but I don\'t fully understand them. Can someone explain simply?', replies: 8 }
+    ];
+
+    const strategiesData = [
+        { name: 'The Golden Cross Strategy', author: 'ChartMaster', popularity: 58 },
+        { name: 'Bollinger Band Squeeze', author: 'RiskAverse', popularity: 42 }
+    ];
+
+    const trendsData = [
+        { name: 'AI Stocks', description: 'Continued high volume and volatility.' },
+        { name: 'Green Energy', description: 'Gaining momentum ahead of climate summit.' }
+    ];
+
+    // --- DOM Elements ---
+    const newsTickerContent = document.getElementById('newsTickerContent');
+    const mainNewsFeed = document.getElementById('mainNewsFeed');
+    const forumPostsContainer = document.getElementById('forumPosts');
+    const trendingStrategiesContainer = document.getElementById('trendingStrategies');
+    const marketTrendsContainer = document.getElementById('marketTrends');
+    const forumSearchInput = document.getElementById('forumSearch');
+
+    // --- Functions to Render Content ---
+    function renderTicker() {
+        newsTickerContent.innerHTML = '';
+        tickerData.forEach(item => {
+            const span = document.createElement('span');
+            span.classList.add('news-ticker-item');
+            span.innerHTML = `${item.text} <span style="color: ${item.change === 'positive' ? 'var(--accent-green)' : item.change === 'negative' ? 'var(--accent-red)' : 'var(--gray-text)'}">•</span>`;
+            newsTickerContent.appendChild(span);
+        });
+        // Duplicate content for smooth looping
+        newsTickerContent.innerHTML += newsTickerContent.innerHTML;
+    }
+    
+    function renderMainNews() {
+        mainNewsFeed.innerHTML = '';
+        mainNewsData.forEach(item => {
+            const newsItem = document.createElement('div');
+            newsItem.classList.add('news-item');
+            newsItem.innerHTML = `
+                <h3>${item.title}</h3>
+                <p>${item.summary}</p>
+                <span>${item.date}</span>
+            `;
+            mainNewsFeed.appendChild(newsItem);
+        });
+    }
+
+    function renderForumPosts(data) {
+        forumPostsContainer.innerHTML = '';
+        if (data.length === 0) {
+            forumPostsContainer.innerHTML = '<p style="text-align: center; color: var(--gray-text);">No posts found matching your search.</p>';
+            return;
+        }
+        data.forEach(post => {
+            const postItem = document.createElement('div');
+            postItem.classList.add('forum-post');
+            postItem.innerHTML = `
+                <div class="post-header">
+                    <h4>${post.title}</h4>
+                    <span class="author">by ${post.author}</span>
+                </div>
+                <div class="post-content">
+                    <p>${post.content}</p>
+                </div>
+                <span style="font-size: 0.8rem; color: var(--gray-text); margin-top: 10px; display: block;">${post.replies} replies</span>
+            `;
+            forumPostsContainer.appendChild(postItem);
+        });
+    }
+
+    function renderStrategies() {
+        trendingStrategiesContainer.innerHTML = '';
+        strategiesData.forEach(strategy => {
+            const strategyItem = document.createElement('div');
+            strategyItem.classList.add('strategy-item');
+            strategyItem.innerHTML = `
+                <h4>${strategy.name}</h4>
+                <p>By ${strategy.author} | ${strategy.popularity} followers</p>
+            `;
+            trendingStrategiesContainer.appendChild(strategyItem);
+        });
+    }
+
+    function renderTrends() {
+        marketTrendsContainer.innerHTML = '';
+        trendsData.forEach(trend => {
+            const trendItem = document.createElement('div');
+            trendItem.classList.add('strategy-item'); // Reuse styling
+            trendItem.innerHTML = `
+                <h4>${trend.name}</h4>
+                <p>${trend.description}</p>
+            `;
+            marketTrendsContainer.appendChild(trendItem);
+        });
+    }
+    
+    // --- Forum Search Logic ---
+    forumSearchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filteredPosts = forumPosts.filter(post =>
+            post.title.toLowerCase().includes(query) ||
+            post.author.toLowerCase().includes(query) ||
+            post.content.toLowerCase().includes(query)
+        );
+        renderForumPosts(filteredPosts);
+    });
+
+    // --- Initial Render on Page Load ---
+    renderTicker();
+    renderMainNews();
+    renderForumPosts(forumPosts); // Initial render with all posts
+    renderStrategies();
+    renderTrends();
+</script>
+
+</body>
+</html>
